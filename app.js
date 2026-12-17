@@ -2,6 +2,12 @@
   var intro=document.getElementById('intro');
   var v=document.getElementById('introVideo');
   if(!intro||!v) return;
+  var prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasSection=window.location.hash&&window.location.hash!=='#top';
+  if(prefersReducedMotion||hasSection){
+    intro.remove();
+    return;
+  }
   var done=false;
   document.documentElement.classList.add('intro-on');
   function end(){
