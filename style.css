@@ -284,3 +284,20 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
   .scroll-cue .arrow{animation:none}
   .plate img,.portrait img{transition:none}
 }
+
+/* services strip as links — hover only, no motion */
+.hero-caps .cap{display:inline-flex;align-items:baseline;gap:.4rem;transition:color .3s ease}
+.hero-caps .cap:hover,.hero-caps .cap:focus-visible{color:var(--orange)}
+.hero-caps .cap:hover .cap-lat,.hero-caps .cap:focus-visible .cap-lat{color:var(--orange);opacity:1}
+.hero-caps .cap:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* service pages */
+.svc-hero{max-width:var(--maxw);margin-inline:auto;padding:clamp(6.5rem,15vh,11rem) var(--pad) clamp(1.8rem,4.5vh,3rem)}
+.svc-title{font-size:clamp(2.4rem,8.5vw,6.5rem);line-height:1;font-weight:400;letter-spacing:-.02em}
+.svc-lat{margin-block-start:1rem;font-family:var(--lat);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+.svc-wall-wrap{max-width:var(--maxw);margin-inline:auto;padding:0 var(--pad) clamp(5rem,14vh,9rem)}
+.svc-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(.7rem,1.6vw,1.1rem)}
+.svc-wall:empty{display:none}
+.svc-wall li{display:grid;place-items:center;padding:clamp(1rem,2.4vw,1.7rem);min-height:clamp(92px,11vw,132px);border:1px solid var(--line)}
+.svc-wall img{width:100%;max-width:165px;height:auto;opacity:.82}
+@media (max-width:520px){.svc-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
