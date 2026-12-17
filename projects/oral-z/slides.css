@@ -1,0 +1,60 @@
+/* Oral-Z case study — slide frame.
+   His material is only placed here; nothing is redrawn, recoloured or re-typeset.
+   Layout only. Base build (style.css) is untouched. */
+
+.case-hero{
+  max-width:var(--maxw);margin-inline:auto;
+  padding:clamp(6.5rem,15vh,11rem) var(--pad) clamp(1.6rem,4vh,2.6rem);
+}
+.case-eyebrow{
+  display:flex;align-items:center;gap:.75rem;
+  font-family:var(--lat);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);
+}
+.case-num{color:var(--orange)}
+.case-line{width:clamp(22px,4vw,42px);height:1px;background:var(--line)}
+.case-title{
+  margin-block-start:.55rem;
+  font-size:clamp(2.6rem,9vw,7rem);line-height:.98;font-weight:400;letter-spacing:-.02em;
+}
+.case-tag{
+  margin-block-start:.85rem;
+  font-family:var(--lat);font-size:clamp(.7rem,1.5vw,.86rem);letter-spacing:.26em;
+  text-transform:uppercase;color:var(--orange);
+}
+.case-sub{
+  margin-block-start:1.1rem;max-width:58ch;
+  font-size:clamp(.92rem,1.1vw,1.02rem);line-height:1.85;color:var(--dim);
+}
+.case-hint{display:none;margin-block-start:.9rem;font-size:.78rem;line-height:1.7;color:rgba(254,245,238,.42)}
+
+.deck{
+  max-width:var(--maxw);margin-inline:auto;
+  padding:0 var(--pad) clamp(4rem,10vh,7rem);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.1rem,2.6vh,2rem);
+}
+
+.slide{min-width:0;border:1px solid var(--line);background:#0d0f0d}
+.slide-art{overflow:hidden}
+.slide-art img{display:block;width:100%;height:auto}
+
+.slide-cap{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:.35rem 1.4rem;
+  padding:.7rem clamp(.5rem,1.2vw,.95rem) .8rem;
+  font-size:.82rem;line-height:1.5;color:var(--dim);
+}
+.cap-ar{color:var(--paper)}
+.cap-en{
+  font-family:var(--lat);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(254,245,238,.42);
+}
+.cap-n{font-family:var(--lat);font-size:.68rem;letter-spacing:.18em;color:var(--orange)}
+
+/* Narrow screens: wide pages pan sideways at a readable height, tall boards fit the width.
+   Either way the whole page is reachable and nothing is squashed. */
+@media (max-width:760px){
+  .case-hint{display:block}
+  .slide-art{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .slide-art img.wide{width:auto;height:clamp(210px,52vh,440px);max-width:none}
+  .slide-art img.tall{width:100%;height:auto}
+}
