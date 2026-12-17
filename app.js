@@ -1,35 +1,52 @@
-(function(){
-  var intro=document.getElementById('intro');
-  var v=document.getElementById('introVideo');
-  if(!intro||!v) return;
-  var prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasSection=window.location.hash&&window.location.hash!=='#top';
-  if(prefersReducedMotion||hasSection){
+(() => {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sectionLink = location.hash && location.hash !== '#top';
+  const replay = new URLSearchParams(location.search).get('intro') === 'replay';
+  const sessionKey = 'portfolio-intro-seen';
+
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem(sessionKey) === '1';
+  } catch {
+    // Storage can be unavailable in a private or embedded browser.
+  }
+
+  if (motionPreference.matches || sectionLink || (seen && !replay)) {
     intro.remove();
     return;
   }
-  var done=false;
-  document.documentElement.classList.add('intro-on');
-  function end(){
-    if(done) return; done=true;
-    document.documentElement.classList.remove('intro-on');
-    intro.classList.add('is-out');
-    window.setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); }, 520);
+
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  const timeout = window.setTimeout(finish, 2700);
+
+  function finish() {
+    window.clearTimeout(timeout);
+    listeners.abort();
+    intro.remove();
+    try {
+      sessionStorage.setItem(sessionKey, '1');
+    } catch {
+      // The entrance also works without session storage.
+    }
   }
-  intro.addEventListener('click', end);
-  intro.addEventListener('touchstart', end, {passive:true});
-  window.addEventListener('keydown', end);
-  v.addEventListener('error', end);
-  v.addEventListener('ended', end);
-  v.addEventListener('loadedmetadata', function(){
-    try{ v.playbackRate = 1.15; }catch(e){}
-  });
-  v.addEventListener('playing', function(){ intro.classList.add('is-live'); });
-  v.addEventListener('timeupdate', function(){ if(v.currentTime>=2.75) end(); });
-  try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(end); }catch(e){ end(); }
-  // never sit on a black screen waiting for the video
-  window.setTimeout(function(){ if(!done && v.readyState<2) end(); }, 1000);
-  window.setTimeout(function(){ if(!done && (v.paused||v.currentTime<0.05)) end(); }, 1300);
-  // hard stop: the whole entrance stays under three seconds
-  window.setTimeout(end, 3400);
+
+  intro.addEventListener('animationend', event => {
+    if (event.target === intro && event.animationName === 'intro-open') finish();
+  }, { signal });
+  intro.addEventListener('click', finish, { signal });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') finish();
+  }, { signal });
+  document.addEventListener('focusin', event => {
+    if (!intro.contains(event.target)) finish();
+  }, { signal });
+  motionPreference.addEventListener('change', event => {
+    if (event.matches) finish();
+  }, { signal });
+  window.addEventListener('pagehide', finish, { signal, once: true });
+  intro.hidden = false;
 })();
