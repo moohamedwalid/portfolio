@@ -69,6 +69,13 @@ html.intro-on::-webkit-scrollbar{display:none}
 .scroll-cue{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--lat);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .scroll-cue:hover{color:var(--orange)}
 .scroll-cue .arrow{animation:bob 2.6s ease-in-out infinite}
+.hero-caps{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.15rem;margin-block-start:clamp(1.5rem,3.4vh,2.4rem);
+  padding-block-start:clamp(.85rem,2vh,1.2rem);border-block-start:1px solid var(--line);
+  font-size:clamp(.86rem,1.02vw,.96rem);line-height:1.55;color:rgba(254,245,238,.76)}
+.hero-caps li{display:inline-flex;align-items:baseline;gap:.4rem;white-space:nowrap}
+.hero-caps li+li::before{content:"\00b7";color:var(--orange);opacity:.8;margin-inline-end:.4rem}
+.hero-caps .cap-lat{font-family:var(--lat);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);opacity:.85}
+@media (max-width:700px){.hero-caps{gap:.3rem .7rem;font-size:.82rem}.hero-caps li{white-space:normal}.hero-caps .cap-lat{font-size:.54rem;letter-spacing:.12em}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 section[id],article[id]{scroll-margin-top:clamp(4rem,8vh,5.5rem)}
