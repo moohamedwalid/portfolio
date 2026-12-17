@@ -228,11 +228,11 @@ section[id],article[id]{scroll-margin-top:clamp(4rem,8vh,5.5rem)}
 a.social:hover{color:var(--orange);padding-inline-start:.55rem}
 .social .sa{font-size:clamp(1rem,1.5vw,1.12rem)}
 .social .sl{font-family:var(--lat);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);direction:ltr}
-.social .st{margin-inline-start:auto;font-family:var(--lat);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(254,245,238,.3)}
+.social .st{margin-inline-start:.55rem;padding-inline-start:.55rem;border-inline-start:1px solid var(--line);font-family:var(--lat);font-size:.58rem;letter-spacing:.14em;color:rgba(254,245,238,.44)}
 .social.is-pending{color:rgba(254,245,238,.42);cursor:default}
 .social.is-pending .sl{color:rgba(254,245,238,.26)}
 .foot-portrait{display:flex;align-items:flex-end;justify-content:center}
-.foot-portrait img{width:min(100%,430px);height:auto;
+.foot-portrait img{width:min(100%,470px);height:auto;
   -webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%)}
 @media (max-width:899px){.foot-portrait img{width:min(68vw,300px)}}
