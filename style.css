@@ -219,8 +219,26 @@ section[id],article[id]{scroll-margin-top:clamp(4rem,8vh,5.5rem)}
 .contact-note{margin-block-start:1.2rem;font-size:.75rem;color:rgba(254,245,238,.38);font-family:var(--lat);direction:rtl}
 
 /* footer */
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.7rem var(--pad);
-  border-block-start:1px solid var(--line);font-size:.78rem;color:var(--dim);max-width:var(--maxw);margin-inline:auto}
+.foot{max-width:var(--maxw);margin-inline:auto;padding:clamp(2.6rem,7vh,5rem) var(--pad) 0;border-block-start:1px solid var(--line)}
+.foot-top{display:grid;gap:clamp(2rem,4vw,3rem);align-items:end}
+@media (min-width:900px){.foot-top{grid-template-columns:minmax(0,1fr) minmax(0,.55fr);column-gap:clamp(2.5rem,6vw,6rem)}}
+.foot-id .section-label{margin-block-end:1.4rem}
+.social-list{border-block-start:1px solid var(--line)}
+.social{display:flex;align-items:baseline;gap:.75rem;padding-block:clamp(.72rem,1.8vh,1.05rem);border-block-end:1px solid var(--line);transition:color .3s,padding .3s}
+a.social:hover{color:var(--orange);padding-inline-start:.55rem}
+.social .sa{font-size:clamp(1rem,1.5vw,1.12rem)}
+.social .sl{font-family:var(--lat);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);direction:ltr}
+.social .st{margin-inline-start:auto;font-family:var(--lat);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(254,245,238,.3)}
+.social.is-pending{color:rgba(254,245,238,.42);cursor:default}
+.social.is-pending .sl{color:rgba(254,245,238,.26)}
+.foot-portrait{display:flex;align-items:flex-end;justify-content:center}
+.foot-portrait img{width:min(100%,430px);height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%)}
+@media (max-width:899px){.foot-portrait img{width:min(68vw,300px)}}
+.foot-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  margin-block-start:clamp(1.4rem,3.5vh,2.2rem);padding-block:1.7rem;border-block-start:1px solid var(--line);
+  font-size:.78rem;color:var(--dim)}
 .foot-line{align-items:center}
 .foot-line i:nth-child(1){width:18px}.foot-line i:nth-child(2){width:12px}.foot-line i:nth-child(3){width:6px}
 
