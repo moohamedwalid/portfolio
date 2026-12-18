@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محمد وليد — بحوّل الهدف لطريق</title>
-<meta name="description" content="محمد وليد، مصمم هوية بصرية في القاهرة. هويات، استاندات عرض تجاري، باكدجينج وكامبينات — فوج، فيني، بيت المحجبة، أورنج × الأهلي، العلا فلاتر وشهد.">
+<meta name="description" content="محمد وليد، مصمم جرافيك أول ومطوّر خرائط العلامات التجارية. من التموضع إلى الهوية البصرية والباكدجينج والعرض التجاري في مصر والخليج.">
 <meta property="og:title" content="محمد وليد — بحوّل الهدف لطريق">
-<meta property="og:description" content="مصمم هوية بصرية في القاهرة. هويات، عرض تجاري، باكدجينج وكامبينات.">
+<meta property="og:description" content="محمد وليد، مصمم جرافيك أول ومطوّر خرائط العلامات التجارية. من التموضع إلى الهوية البصرية والباكدجينج والعرض التجاري في مصر والخليج.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://mohamed-walid.surge.sh/img/og.jpg">
 <meta name="theme-color" content="#1B1D1A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Mohawla-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -16,14 +16,6 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<!--
-  =====================================================================
-  CONTACT — بدّل القيمتين دول وبس، في مكان واحد:
-     {{EMAIL}}  →  إيميلك
-     {{PHONE}}  →  رقمك بصيغة دولية (مثال: +20 100 000 0000)
-  مستخدمين مرة واحدة بس تحت، في قسم «نعمل حاجة مع بعض؟».
-  =====================================================================
--->
 <div class="intro" id="intro" hidden>
   <svg class="intro-mark" viewBox="-110 -110 990 1220" aria-hidden="true" focusable="false">
     <defs>
@@ -68,7 +60,7 @@
     <img class="brand-mark" src="img/mark-white.svg" alt="" width="770" height="1000" decoding="async">
     <span class="brand-name">محمد وليد</span>
   </a>
-  <nav class="topnav" aria-label="أقسام">
+  <nav class="topnav" aria-label="أقسام الموقع">
     <a href="#about">عنّي</a>
     <a href="#work">المشاريع</a>
     <a href="#services">الخدمات</a>
@@ -89,7 +81,10 @@
           <p class="hero-sub">التصميم مش بيوقف عند الملف.</p>
           <p class="hero-stats"><b>7</b> سنوات خبرة، وأكثر من <b>130</b> عميل، وأكثر من <b>740</b> مشروع ناجح، وأكثر من <b>5</b> دول — مصر، السعودية، الإمارات، الكويت، الجزائر، تونس.</p>
         </div>
-        <a class="scroll-cue" href="#index"><span>الفهرس</span><span class="arrow" aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="action-button" href="#index">شوف المشاريع</a>
+          <a class="action-button action-button-outline" href="#contact">ابدأ مشروعك</a>
+        </div>
       </div>
 
       <ul class="hero-caps" aria-label="اللي التيم بيعمله">
@@ -402,24 +397,22 @@
       <h2 id="services-title" class="section-title">اللي بشتغله.</h2>
     </div>
     <ol class="services-list">
-      <li><span class="sn">01</span><b>هوية بصرية</b><span class="sd">لوجو، نظام بصري، ودليل استخدام</span></li>
-      <li><span class="sn">02</span><b>عرض تجاري</b><span class="sd">ستاندات، بوثات، داي-كات وإنتاج</span></li>
-      <li><span class="sn">03</span><b>باكدجينج</b><span class="sd">علب، ملصقات، وتطبيق على المنتج</span></li>
-      <li><span class="sn">04</span><b>كامبين وسوشيال</b><span class="sd">فكرة، ماكيت، وتنفيذ على الأرض</span></li>
-      <li><span class="sn">05</span><b>ستراتيجية علامة</b><span class="sd">تموضع، شخصية، ونبرة صوت</span></li>
+      <li><span class="sn">01</span><b>خريطة البراند</b><span class="sd">وثيقة تحدد التموضع وهيكل العلامة واتجاه الهوية قبل التصميم</span></li>
+      <li><span class="sn">02</span><b>هوية بصرية</b><span class="sd">نظام بصري، دليل استخدام، وملفات للطباعة والديجيتال</span></li>
+      <li><span class="sn">03</span><b>باكدجينج</b><span class="sd">تصميم العبوات والملصقات وملفات الإنتاج</span></li>
+      <li><span class="sn">04</span><b>عرض تجاري</b><span class="sd">لافتات، ستاندات، وبوثات بملفات جاهزة للتنفيذ</span></li>
+      <li><span class="sn">05</span><b>كامبين وسوشيال</b><span class="sd">آرت دايركشن وتطبيقات بصرية على القنوات المناسبة</span></li>
     </ol>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="contact-inner">
       <p class="section-label"><span>تواصل</span></p>
-      <h2 id="contact-title" class="section-title contact-title">نعمل حاجة<br>مع بعض؟</h2>
-      <p class="contact-sub">ابعت الفكرة، وأنا أرجّعلك الطريق.</p>
+      <h2 id="contact-title" class="section-title contact-title">احكيلي عن مشروعك</h2>
+      <p class="contact-sub">ابعتلي نبذة عن البراند والهدف اللي عايز توصله.</p>
       <div class="contact-links">
-        <a class="contact-line" href="mailto:{{EMAIL}}"><span class="k">إيميل</span><span class="v">{{EMAIL}}</span></a>
-        <a class="contact-line" href="tel:{{PHONE}}"><span class="k">موبايل</span><span class="v">{{PHONE}}</span></a>
+        <a class="action-button" href="https://wa.me/201500663394">كلّمني على واتساب</a>
       </div>
-      <p class="contact-note">القيمتين دول مكانهم مؤقت — {{EMAIL}} و {{PHONE}} — وبيتبدلوا من أول الملف في سطر واحد.</p>
     </div>
   </section>
 </main>
