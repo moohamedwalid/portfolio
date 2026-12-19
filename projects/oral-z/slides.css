@@ -40,7 +40,7 @@
    pages); stacked with no gap when they do not (the tall packaging boards). */
 .spread{min-width:0;border:1px solid var(--line);background:#0d0f0d;overflow:hidden}
 .spread-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.spread-side .plate{display:flex;flex-direction:column;min-width:0}
+.spread-side .plate{display:flex;flex-direction:column;min-width:0;max-width:100%}
 .spread-side .plate+.plate{border-inline-start:1px solid var(--line)}
 .spread-side .slide-art{flex:1;display:flex;align-items:flex-start}
 .spread-side .slide-cap{border-block-start:1px solid var(--line)}
@@ -72,6 +72,8 @@
 @media (max-width:760px){
   .case-hint{display:block}
   .spread-side{grid-template-columns:minmax(0,1fr)}
+  .spread-side .plate{width:100%}
+  .spread-side .slide-art{display:block}
   .spread-side .plate+.plate{border-inline-start:0;border-block-start:1px solid var(--line)}
   .slide-art{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
   .slide-art img.wide{width:auto;height:clamp(210px,52vh,440px);max-width:none}
