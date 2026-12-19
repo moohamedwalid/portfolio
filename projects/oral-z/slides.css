@@ -33,8 +33,22 @@
   display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.1rem,2.6vh,2rem);
 }
 
-.slide{min-width:0;border:1px solid var(--line);background:#0d0f0d}
 .slide-art{overflow:hidden}
+
+/* Two boards to a section: each pair sits in one frame and reads as one piece.
+   Side by side when both boards are wide and share one shape (the guideline
+   pages); stacked with no gap when they do not (the tall packaging boards). */
+.spread{min-width:0;border:1px solid var(--line);background:#0d0f0d;overflow:hidden}
+.spread-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.spread-side .plate{display:flex;flex-direction:column;min-width:0}
+.spread-side .plate+.plate{border-inline-start:1px solid var(--line)}
+.spread-side .slide-art{flex:1;display:flex;align-items:flex-start}
+.spread-side .slide-cap{border-block-start:1px solid var(--line)}
+.spread-stack{display:grid}
+.spread-stack .plate{min-width:0}
+.spread-stack .plate+.plate .slide-art{border-block-start:1px solid var(--line)}
+.spread-cap{display:grid;border-block-start:1px solid var(--line)}
+.spread-cap .slide-cap+.slide-cap{border-block-start:1px solid var(--line)}
 .slide-art img{display:block;width:100%;height:auto}
 
 .slide-cap{
@@ -57,6 +71,8 @@
    Either way the whole page is reachable and nothing is squashed. */
 @media (max-width:760px){
   .case-hint{display:block}
+  .spread-side{grid-template-columns:minmax(0,1fr)}
+  .spread-side .plate+.plate{border-inline-start:0;border-block-start:1px solid var(--line)}
   .slide-art{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
   .slide-art img.wide{width:auto;height:clamp(210px,52vh,440px);max-width:none}
   .slide-art img.tall{width:100%;height:auto}
