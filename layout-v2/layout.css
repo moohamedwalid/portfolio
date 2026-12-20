@@ -43,7 +43,7 @@ h2{font-size:clamp(2.3rem,5.3vw,5.05rem);line-height:1.08}
 .btn.secondary:hover{border-color:var(--orange)}
 .hero-project{min-width:0;position:relative;display:block;border-radius:9px;overflow:hidden;background:#25211c;border:1px solid var(--line)}
 .hero-art{position:relative;aspect-ratio:1.26;overflow:hidden}
-.hero-art img{position:absolute;left:0;top:-6%;width:202%;height:223%;max-width:none;object-fit:cover;object-position:left top;transition:transform .45s ease;transform-origin:24% 22%}
+.hero-art img{position:absolute;left:0;top:-9%;width:202%;height:227%;max-width:none;object-fit:cover;object-position:left top;transition:transform .45s ease;transform-origin:24% 22%}
 .hero-project:hover img{transform:scale(1.025)}
 .hero-caption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:.75rem;padding:clamp(.95rem,2.7vw,2rem);padding-block-start:3rem;background:linear-gradient(transparent,rgba(18,16,13,.94));color:var(--paper)}
 .hero-caption strong{display:block;font:650 clamp(1.3rem,2.55vw,2.3rem)/1.12 var(--latin);letter-spacing:.04em}
