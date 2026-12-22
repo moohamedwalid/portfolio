@@ -201,6 +201,12 @@ section[id],article[id]{scroll-margin-top:clamp(4rem,8vh,5.5rem)}
 .plate-dark{background:#000}
 .plate-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.5rem,1.6vw,1rem);margin-block-start:clamp(.8rem,2vh,1.2rem)}
 .plate-stage{max-width:920px;background:#0d1411;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;padding-block:clamp(1rem,4vh,2.5rem)}
+/* A whole brand book in one strip: shown at its own size, never stretched
+   across the plate. */
+.plate-overview{background:#0e100e;display:flex;justify-content:center;
+  padding-block:clamp(1.2rem,4vh,2.6rem);margin-block-start:clamp(.8rem,2vh,1.2rem)}
+.plate-overview img{width:auto;max-width:100%;height:auto;max-height:none}
+.plate-mark img{width:auto;max-width:min(520px,88%);height:auto}
 .plate-stage img{max-height:82vh;width:auto;max-width:100%}
 .plate-stage figcaption{flex-basis:100%;margin-block-start:1rem}
 
@@ -349,6 +355,13 @@ html[lang="ar"] .partner-marquee{animation-name:partner-run-rtl}
 .partner-mark img{display:block;width:auto;height:clamp(30px,3vw,40px);max-width:100%;object-fit:contain}
 .partner-mark--tall img{height:clamp(40px,4vw,52px)}
 .pm-ar{font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.2}
+.partner-mark--stack img{height:clamp(50px,5.2vw,66px)}
+/* The Bait Sedra mark is a dark brown, so at the shared rest dimming it would
+   disappear on the dark bar; it gets lifted to the same grey as the others,
+   and comes back to its own brown on hover like every other tile. */
+.partner--sedra .partner-mark{filter:grayscale(1) brightness(2.15);opacity:.66}
+.pm-scope{font-family:var(--lat);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+  line-height:1.45;text-align:center;max-width:15ch;text-wrap:balance}
 .pm-lat{font-family:var(--lat);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
   direction:ltr;text-align:center;unicode-bidi:isolate}
 .partner:hover,.partner:focus-visible{background:#111310}
