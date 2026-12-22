@@ -27,3 +27,16 @@
   margin-block-start:1.1rem;max-width:58ch;
   font-size:clamp(.92rem,1.1vw,1.02rem);line-height:1.85;color:var(--dim);
 }
+
+/* Cover: the wordmark and the logo are the two main elements, split across the
+   page instead of stacked in one corner. The page's own direction decides the
+   sides, so the English version reads Latin wordmark left and logo right, and
+   the Arabic version mirrors it with the Arabic wordmark on the right. */
+.case-brand .brand-body{
+  flex-direction:row;align-items:center;justify-content:space-between;
+  gap:clamp(1.2rem,4vw,3rem);text-align:start;
+}
+.case-brand .brand-body .case-title{margin-block-start:0}
+.case-brand .case-logo{margin-block-start:0}
+[dir="rtl"] .case-title .tt-lat{display:none}
+[dir="ltr"] .case-title .tt-ar{display:none}
