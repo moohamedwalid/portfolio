@@ -27,3 +27,15 @@
   margin-block-start:1.1rem;max-width:58ch;
   font-size:clamp(.92rem,1.1vw,1.02rem);line-height:1.85;color:var(--dim);
 }
+
+/* Cover: the same split as the Bait Sedra page — the wordmark and the logo are
+   the two main elements, one on each side of the page and balanced, instead of
+   stacked in one corner. The wordmark here is Latin on an Arabic page, so the
+   sides are pinned in pixels: Latin wordmark left, logo right, whatever the
+   page direction would otherwise do. */
+.case-brand .brand-body{
+  flex-direction:row;align-items:center;justify-content:space-between;
+  gap:clamp(1.2rem,4vw,3rem);direction:ltr;text-align:start;
+}
+.case-brand .brand-body .case-title{margin-block-start:0}
+.case-brand .case-logo{margin-block-start:0}
