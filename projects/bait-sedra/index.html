@@ -28,6 +28,11 @@
   .bs-link--next a{border:1px solid rgba(234,110,36,.55);border-radius:999px;
     padding:.32rem .9rem;direction:rtl;unicode-bidi:isolate}
   .bs-link--next a:hover{text-decoration:none;background:rgba(234,110,36,.16)}
+  /* The identity reel is a 9:16 film, so it sits as its own narrow column in the
+     middle of the chapter instead of running the full width of the sheets. The
+     poster frame carries the first frame, so the page never shows an empty box. */
+  .bs-reel{display:flex;justify-content:center;margin:0 auto clamp(1.6rem,4vh,2.6rem);max-width:1277px}
+  .bs-reel video{display:block;width:min(100%,clamp(280px,30vw,400px));height:auto;background:#111;border-radius:10px}
   /* sheets are 1277 px natively, so the column never grows past that and they are never upscaled */
   .bs-sheets{display:flex;flex-direction:column;gap:clamp(.9rem,2.2vh,1.6rem);max-width:1277px;margin-inline:auto}
   .bs-sheets img{display:block;width:100%;height:auto;background:#111}
@@ -62,6 +67,11 @@
       <div><b>المشروع كامل</b><br><span>Bait Sedra on Behance</span></div>
       <a href="https://www.behance.net/gallery/240348975/Visual-Branding-for-Bait-Sedra" target="_blank" rel="noopener noreferrer">behance.net/gallery/240348975 &larr;</a>
     </div>
+    <figure class="bs-reel">
+      <video src="identity-reel.mp4" poster="identity-poster.jpg" width="1080" height="1920"
+             muted loop autoplay playsinline preload="metadata"
+             aria-label="Bait Sedra identity reel"></video>
+    </figure>
     <div class="bs-sheets">
       <img src="img/01.jpg" alt="Bait Sedra brand book, cover" width="1277" height="945" decoding="async">
       <img src="img/02.jpg" alt="Bait Sedra brand book, page 01" width="1277" height="1367" loading="lazy" decoding="async">
