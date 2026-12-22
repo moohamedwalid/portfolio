@@ -380,7 +380,7 @@ html[lang="ar"] .partner-marquee{animation-name:partner-run-rtl}
 .partner--rush .partner-mark{filter:grayscale(1) invert(1);opacity:.62}
 .partner--rush:hover .partner-mark,.partner--rush:focus-visible .partner-mark{filter:invert(1);opacity:1}
 .partner--rush{width:clamp(240px,24vw,330px)}
-.partner-mark--rush img{height:auto;width:100%;max-width:100%}
+.partner-mark--rush img{width:clamp(190px,19vw,240px);height:auto;max-width:100%}
 
 /* Keyboard: focus stops the strip and hands the bar back as a scroll region,
    so a tabbed-to logo can be reached and seen. */
