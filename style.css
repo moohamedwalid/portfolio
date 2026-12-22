@@ -203,8 +203,9 @@ section[id],article[id]{scroll-margin-top:clamp(4rem,8vh,5.5rem)}
 .plate-stage{max-width:920px;background:#0d1411;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;padding-block:clamp(1rem,4vh,2.5rem)}
 /* A whole brand book in one strip: shown at its own size, never stretched
    across the plate. */
-.plate-overview{background:#0e100e;display:flex;justify-content:center;
-  padding-block:clamp(1.2rem,4vh,2.6rem);margin-block-start:clamp(.8rem,2vh,1.2rem)}
+.plate-overview{background:#0e100e;display:flex;justify-content:center;width:max-content;max-width:100%;
+  margin-inline:auto;margin-block-start:clamp(.8rem,2vh,1.2rem);
+  padding:clamp(1rem,3vh,1.8rem) clamp(1.2rem,3vw,2rem)}
 .plate-overview img{width:auto;max-width:100%;height:auto;max-height:none}
 .plate-mark img{width:auto;max-width:min(520px,88%);height:auto}
 .plate-stage img{max-height:82vh;width:auto;max-width:100%}
