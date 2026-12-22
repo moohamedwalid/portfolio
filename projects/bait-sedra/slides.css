@@ -1,0 +1,29 @@
+/* Bait Sedra case study — the page frame.
+   Same shell as the other project pages (Oral-Z, OSSUM, REALMAN): the hero sits
+   in the site's own container, so it keeps a real margin on both sides at every
+   width and nothing runs past the edge. Layout only. Base build (style.css) is
+   untouched. */
+
+.case-hero{
+  max-width:var(--maxw);margin-inline:auto;
+  padding:clamp(6.5rem,15vh,11rem) var(--pad) clamp(1.6rem,4vh,2.6rem);
+}
+.case-eyebrow{
+  display:flex;align-items:center;gap:.75rem;
+  font-family:var(--lat);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);
+}
+.case-num{color:var(--orange)}
+.case-line{width:clamp(22px,4vw,42px);height:1px;background:var(--line)}
+.case-title{
+  margin-block-start:.55rem;
+  font-size:clamp(2.6rem,9vw,7rem);line-height:.98;font-weight:700;letter-spacing:-.02em;
+}
+.case-tag{
+  margin-block-start:.85rem;
+  font-family:var(--lat);font-size:clamp(.7rem,1.5vw,.86rem);letter-spacing:.26em;
+  text-transform:uppercase;color:var(--orange);font-weight:500;
+}
+.case-sub{
+  margin-block-start:1.1rem;max-width:58ch;
+  font-size:clamp(.92rem,1.1vw,1.02rem);line-height:1.85;color:var(--dim);
+}
