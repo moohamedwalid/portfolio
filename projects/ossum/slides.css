@@ -1,0 +1,106 @@
+/* Oral-Z case study — slide frame.
+   His material is only placed here; nothing is redrawn, recoloured or re-typeset.
+   Layout only. Base build (style.css) is untouched. */
+
+.case-hero{
+  max-width:var(--maxw);margin-inline:auto;
+  padding:clamp(6.5rem,15vh,11rem) var(--pad) clamp(1.6rem,4vh,2.6rem);
+}
+.case-eyebrow{
+  display:flex;align-items:center;gap:.75rem;
+  font-family:var(--lat);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);
+}
+.case-num{color:var(--orange)}
+.case-line{width:clamp(22px,4vw,42px);height:1px;background:var(--line)}
+.case-title{
+  margin-block-start:.55rem;
+  font-size:clamp(2.6rem,9vw,7rem);line-height:.98;font-weight:400;letter-spacing:-.02em;
+}
+.case-tag{
+  margin-block-start:.85rem;
+  font-family:var(--lat);font-size:clamp(.7rem,1.5vw,.86rem);letter-spacing:.26em;
+  text-transform:uppercase;color:var(--orange);
+}
+.case-sub{
+  margin-block-start:1.1rem;max-width:58ch;
+  font-size:clamp(.92rem,1.1vw,1.02rem);line-height:1.85;color:var(--dim);
+}
+.case-hint{display:none;margin-block-start:.9rem;font-size:.78rem;line-height:1.7;color:rgba(254,245,238,.42)}
+
+.deck{
+  max-width:var(--maxw);margin-inline:auto;
+  padding:0 var(--pad) clamp(4rem,10vh,7rem);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.1rem,2.6vh,2rem);
+}
+
+.slide-art{overflow:hidden}
+
+/* Two boards to a section: each pair sits in one frame and reads as one piece.
+   Side by side when both boards are wide and share one shape (the guideline
+   pages); stacked with no gap when they do not (the tall packaging boards). */
+.spread{min-width:0;border:1px solid var(--line);background:#0d0f0d;overflow:hidden}
+.spread-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.spread-side .plate{display:flex;flex-direction:column;min-width:0;max-width:100%}
+.spread-side .plate+.plate{border-inline-start:1px solid var(--line)}
+.spread-side .slide-art{flex:1;display:flex;align-items:flex-start}
+.spread-side .slide-cap{border-block-start:1px solid var(--line)}
+.spread-stack{display:grid}
+.spread-stack .plate{min-width:0}
+.spread-stack .plate+.plate .slide-art{border-block-start:1px solid var(--line)}
+.spread-cap{display:grid;border-block-start:1px solid var(--line)}
+.spread-cap .slide-cap+.slide-cap{border-block-start:1px solid var(--line)}
+.slide-art img{display:block;width:100%;height:auto}
+
+.slide-cap{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:.35rem 1.4rem;
+  padding:.7rem clamp(.5rem,1.2vw,.95rem) .8rem;
+  font-size:.82rem;line-height:1.5;color:var(--dim);
+}
+.cap-ar{color:var(--paper)}
+.cap-en{
+  font-family:var(--lat);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(254,245,238,.42);direction:ltr;unicode-bidi:isolate;
+}
+.cap-n{
+  font-family:var(--lat);font-size:.68rem;letter-spacing:.18em;color:var(--orange);
+  direction:ltr;unicode-bidi:isolate;
+}
+
+/* Narrow screens: wide pages pan sideways at a readable height, tall boards fit the width.
+   Either way the whole page is reachable and nothing is squashed. */
+@media (max-width:760px){
+  .case-hint{display:block}
+  .spread-side{grid-template-columns:minmax(0,1fr)}
+  .spread-side .plate{width:100%}
+  .spread-side .slide-art{display:block}
+  .spread-side .plate+.plate{border-inline-start:0;border-block-start:1px solid var(--line)}
+  .slide-art{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .slide-art img.wide{width:auto;height:clamp(210px,52vh,440px);max-width:none}
+  .slide-art img.tall{width:100%;height:auto}
+}
+
+/* Grid frames: a look's pieces share one frame; hairlines come from the grid gap. */
+.grid{display:grid;gap:1px;background:var(--line)}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.spread .plate{display:flex;flex-direction:column;min-width:0;background:#0d0f0d}
+.spread .slide-art{flex:1;display:flex;align-items:flex-start;overflow:hidden}
+.spread .slide-cap{border-block-start:1px solid var(--line)}
+
+@media (max-width:760px){
+  .grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}
+  .spread .plate{width:100%}
+}
+
+/* Case-study brief: the client, what we did, then the work itself. */
+.case-brief{max-width:var(--maxw);margin-inline:auto;padding:0 var(--pad) clamp(1.6rem,4vh,2.6rem);
+  display:grid;gap:0}
+.brief-row{display:grid;gap:.35rem 1.6rem;padding-block:clamp(.85rem,2vh,1.15rem);border-block-start:1px solid var(--line)}
+.brief-row:last-child{border-block-end:1px solid var(--line)}
+.brief-k{font-size:.82rem;letter-spacing:0;color:var(--orange)}
+.brief-k::before{content:"";display:inline-block;width:14px;height:1px;background:var(--orange);vertical-align:middle;margin-inline-end:.6rem}
+.brief-v{font-size:clamp(.9rem,1.1vw,1rem);line-height:1.85;color:var(--paper);max-width:70ch}
+@media (min-width:820px){
+  .brief-row{grid-template-columns:11rem minmax(0,1fr);align-items:baseline}
+}
