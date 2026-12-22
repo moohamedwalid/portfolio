@@ -370,12 +370,10 @@ html[lang="ar"] .partner-marquee{animation-name:partner-run-rtl}
 .partner:hover,.partner:focus-visible{background:#111310}
 .partner:hover .partner-mark,.partner:focus-visible .partner-mark{filter:none;opacity:1;transform:translateY(-2px)}
 .partner:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
-/* The MICO WORLD mark is black line art on nothing, so the bar's shared dimming
-   would leave it invisible on the dark ground; it is flipped to the same grey the
-   other marks read at, and the artwork itself is untouched. */
-.partner--mico .partner-mark{filter:grayscale(1) invert(1);opacity:.62}
-.partner--mico:hover .partner-mark,.partner--mico:focus-visible .partner-mark{filter:invert(1);opacity:1}
-.partner-mark--mico img{height:clamp(40px,4vw,52px)}
+/* MICO WORLD runs in the logo's own colours - white script, cyan CO - so it keeps
+   them at rest instead of taking the bar's grey dimming, and only lifts on hover. */
+.partner--mico .partner-mark{filter:none;opacity:.92}
+.partner-mark--mico img{height:clamp(48px,4.8vw,68px)}
 /* Rush Brush is a single-line black wordmark; invert it to sit white on the dark bar. */
 .partner--rush .partner-mark{filter:grayscale(1) invert(1);opacity:.62}
 .partner--rush:hover .partner-mark,.partner--rush:focus-visible .partner-mark{filter:invert(1);opacity:1}
