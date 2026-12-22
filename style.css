@@ -306,3 +306,56 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
 /* the Oral-Z chapter title opens its case study page */
 .chapter-title a{color:inherit;transition:color .25s}
 .chapter-title a:hover,.chapter-title a:focus-visible{color:var(--orange)}
+
+/* Partner wall — the clients, in place of the numbered index.
+   Marks sit dimmed and colourless; on hover or focus they come back to their
+   own colours and move a little. A real logo drops in as an <img> inside
+   .partner-mark and inherits the same behaviour. */
+.partners{padding:clamp(2.4rem,7vh,4.5rem) var(--pad) clamp(3rem,9vh,6rem);
+  border-block-start:1px solid var(--line);max-width:var(--maxw);margin-inline:auto}
+.partners-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.6rem;margin-block-end:clamp(1.4rem,3vh,2.2rem)}
+.partners-title{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.25;font-weight:400}
+.partner-wall{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.partner{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;
+  min-height:clamp(140px,15vw,196px);padding:clamp(1.05rem,1.9vw,1.6rem);background:var(--black);
+  overflow:hidden;transition:background .45s ease}
+.partner::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 90% at 80% 0%,rgba(242,103,34,.16),transparent 62%);
+  transition:opacity .5s ease}
+.partner::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--orange);
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.partner-mark{display:flex;flex-direction:column;gap:.4rem;
+  filter:grayscale(1) brightness(.72);opacity:.6;transform:translateY(0);
+  transition:filter .55s ease,opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.partner-mark img{display:block;width:auto;height:clamp(30px,3.6vw,46px);max-width:100%}
+.pm-ar{font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.2}
+.pm-lat{font-family:var(--lat);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  direction:ltr;text-align:right;unicode-bidi:isolate}
+.partner-meta{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  font-size:.78rem;line-height:1.5;color:var(--dim);opacity:.6;transition:opacity .45s ease,color .45s ease}
+.pm-go{font-family:var(--lat);color:var(--orange);opacity:0;transform:translateX(-6px);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.partner:hover,.partner:focus-visible{background:#111310}
+.partner:hover::before,.partner:focus-visible::before{opacity:1}
+.partner:hover::after,.partner:focus-visible::after{transform:scaleX(1)}
+.partner:hover .partner-mark,.partner:focus-visible .partner-mark{filter:none;opacity:1;transform:translateY(-4px)}
+.partner:hover .partner-meta,.partner:focus-visible .partner-meta{opacity:1;color:var(--paper)}
+.partner:hover .pm-go,.partner:focus-visible .pm-go{opacity:1;transform:translateX(0)}
+@media (max-width:900px){.partner-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.partner-wall{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){
+  .partner,.partner::before,.partner::after,.partner-mark,.partner-meta,.pm-go{transition:none}
+  .partner:hover .partner-mark,.partner:focus-visible .partner-mark{transform:none}
+}
+
+/* Language switch — sits in the topbar as one extra option. */
+.lang{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--lat);font-size:.66rem;letter-spacing:.16em;
+  color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:.34rem .62rem;transition:color .3s,border-color .3s}
+.lang:hover,.lang:focus-visible{color:var(--orange);border-color:var(--orange)}
+.lang-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+
+/* The wall runs the full width of the page, straight after the about brief. */
+.partners{max-width:none;padding-inline:0;border-block-start:1px solid var(--line)}
+.partners-head{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.partner-wall{border:0;border-block:1px solid var(--line)}
+@media (min-width:1200px){.partner{min-height:clamp(150px,13vw,190px)}}

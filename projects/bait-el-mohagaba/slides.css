@@ -92,3 +92,15 @@
   .grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}
   .spread .plate{width:100%}
 }
+
+/* Case-study brief: the client, what we did, then the work itself. */
+.case-brief{max-width:var(--maxw);margin-inline:auto;padding:0 var(--pad) clamp(1.6rem,4vh,2.6rem);
+  display:grid;gap:0}
+.brief-row{display:grid;gap:.35rem 1.6rem;padding-block:clamp(.85rem,2vh,1.15rem);border-block-start:1px solid var(--line)}
+.brief-row:last-child{border-block-end:1px solid var(--line)}
+.brief-k{font-size:.82rem;letter-spacing:0;color:var(--orange)}
+.brief-k::before{content:"";display:inline-block;width:14px;height:1px;background:var(--orange);vertical-align:middle;margin-inline-end:.6rem}
+.brief-v{font-size:clamp(.9rem,1.1vw,1rem);line-height:1.85;color:var(--paper);max-width:70ch}
+@media (min-width:820px){
+  .brief-row{grid-template-columns:11rem minmax(0,1fr);align-items:baseline}
+}
