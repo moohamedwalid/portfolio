@@ -87,6 +87,8 @@ h1,h2,h3,p,figure{margin:0}
 .topnav a,.brand-name{font-weight:500}
 .topnav a{transition:color .25s}.topnav a:hover{color:var(--orange)}
 @media (max-width:600px){.topnav a:not(:last-child){display:none}}
+/* On a phone the bar keeps one item; give it a real finger target instead of a 27px line. */
+@media (max-width:600px){.topnav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;margin-inline:-.6rem}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:clamp(6rem,15vh,9rem) var(--pad) clamp(1.6rem,5vh,3rem);overflow:hidden}
