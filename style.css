@@ -315,45 +315,50 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
 .chapter-title a{color:inherit;transition:color .25s}
 .chapter-title a:hover,.chapter-title a:focus-visible{color:var(--orange)}
 
-/* Partner wall — the clients, in place of the numbered index.
-   Marks sit dimmed and colourless; on hover or focus they come back to their
-   own colours and move a little. A real logo drops in as an <img> inside
-   .partner-mark and inherits the same behaviour. */
-.partners{padding:clamp(2.4rem,7vh,4.5rem) var(--pad) clamp(3rem,9vh,6rem);
-  border-block-start:1px solid var(--line);max-width:var(--maxw);margin-inline:auto}
-.partners-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.6rem;margin-block-end:clamp(1.4rem,3vh,2.2rem)}
+/* Partner bar — the clients in one full-width strip of small logos that runs on
+   its own. Marks sit dimmed and colourless; the strip pauses under the pointer
+   or the keyboard, and the logo under it comes back to its own colours.
+   A real logo drops in as an <img> inside .partner-mark and inherits it. */
+.partners{padding:clamp(2.4rem,7vh,4.5rem) 0 clamp(3rem,9vh,6rem);
+  border-block-start:1px solid var(--line)}
+.partners-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.6rem;
+  margin-block-end:clamp(1.4rem,3vh,2.2rem);max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
 .partners-title{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.25;font-weight:700}
-.partner-wall{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.partner{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;
-  min-height:clamp(140px,15vw,196px);padding:clamp(1.05rem,1.9vw,1.6rem);background:var(--black);
-  overflow:hidden;transition:background .45s ease}
-.partner::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(120% 90% at 80% 0%,rgba(242,103,34,.16),transparent 62%);
-  transition:opacity .5s ease}
-.partner::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--orange);
-  transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.partner-mark{display:flex;flex-direction:column;gap:.4rem;
-  filter:grayscale(1) brightness(.72);opacity:.6;transform:translateY(0);
+
+.partner-bar{overflow:hidden;border-block:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.partner-marquee{display:flex;width:max-content;animation:partner-run 54s linear infinite}
+html[lang="ar"] .partner-marquee{animation-name:partner-run-rtl}
+.partner-bar:hover .partner-marquee,.partner-bar:focus-within .partner-marquee{animation-play-state:paused}
+@keyframes partner-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* the Arabic page runs the other way, so the strip reads right to left */
+@keyframes partner-run-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.partner-track{list-style:none;display:flex;align-items:stretch;margin:0;padding:0}
+.partner{position:relative;display:flex;align-items:center;justify-content:center;
+  width:clamp(150px,15vw,215px);min-height:clamp(96px,9vw,124px);padding:0 clamp(1rem,1.6vw,1.6rem);
+  border-inline-end:1px solid var(--line);transition:background .45s ease}
+.partner-mark{display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  filter:grayscale(1) brightness(.72);opacity:.6;
   transition:filter .55s ease,opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
-.partner-mark img{display:block;align-self:flex-start;flex:0 0 auto;width:auto;height:clamp(30px,3.6vw,46px);max-width:100%;object-fit:contain}
-.partner-mark--tall img{height:clamp(44px,5.4vw,68px)}
-.pm-ar{font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.2}
-.pm-lat{font-family:var(--lat);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
-  direction:ltr;text-align:right;unicode-bidi:isolate}
-.partner-meta{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
-  font-size:.78rem;line-height:1.5;color:var(--dim);opacity:.6;transition:opacity .45s ease,color .45s ease}
-.pm-go{font-family:var(--lat);color:var(--orange);opacity:0;transform:translateX(-6px);
-  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.partner-mark img{display:block;width:auto;height:clamp(30px,3vw,40px);max-width:100%;object-fit:contain}
+.partner-mark--tall img{height:clamp(40px,4vw,52px)}
+.pm-ar{font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.2}
+.pm-lat{font-family:var(--lat);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  direction:ltr;text-align:center;unicode-bidi:isolate}
 .partner:hover,.partner:focus-visible{background:#111310}
-.partner:hover::before,.partner:focus-visible::before{opacity:1}
-.partner:hover::after,.partner:focus-visible::after{transform:scaleX(1)}
-.partner:hover .partner-mark,.partner:focus-visible .partner-mark{filter:none;opacity:1;transform:translateY(-4px)}
-.partner:hover .partner-meta,.partner:focus-visible .partner-meta{opacity:1;color:var(--paper)}
-.partner:hover .pm-go,.partner:focus-visible .pm-go{opacity:1;transform:translateX(0)}
-@media (max-width:900px){.partner-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.partner-wall{grid-template-columns:minmax(0,1fr)}}
+.partner:hover .partner-mark,.partner:focus-visible .partner-mark{filter:none;opacity:1;transform:translateY(-2px)}
+.partner:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+
+/* Keyboard: focus stops the strip and hands the bar back as a scroll region,
+   so a tabbed-to logo can be reached and seen. */
+.partner-bar:focus-within{overflow-x:auto}
+.partner-bar:focus-within .partner-marquee{animation:none;transform:none}
+
 @media (prefers-reduced-motion:reduce){
-  .partner,.partner::before,.partner::after,.partner-mark,.partner-meta,.pm-go{transition:none}
+  .partner-marquee{animation:none}
+  .partner-bar{overflow-x:auto}
+  .partner,.partner-mark{transition:none}
   .partner:hover .partner-mark,.partner:focus-visible .partner-mark{transform:none}
 }
 
@@ -363,12 +368,6 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
 .lang:hover,.lang:focus-visible{color:var(--orange);border-color:var(--orange)}
 .lang-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
 
-/* The wall runs the full width of the page, straight after the about brief. */
-.partners{max-width:none;padding-inline:0;border-block-start:1px solid var(--line)}
-.partners-head{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
-.partner-wall{border:0;border-block:1px solid var(--line)}
-@media (min-width:1200px){.partner{min-height:clamp(150px,13vw,190px)}}
-.partner-meta--solo{justify-content:flex-end}
 
 /* Brand slide — one page per Vini brand. The mark sits at the top of the page
    and the case-study copy slot below it stays empty until his words arrive. */
