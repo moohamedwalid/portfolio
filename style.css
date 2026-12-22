@@ -366,3 +366,16 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
    and the case-study copy slot below it stays empty until his words arrive. */
 .case-logo{margin-block-start:clamp(1.1rem,3vh,1.9rem)}
 .case-logo img{display:block;width:auto;height:clamp(46px,7vw,88px);max-width:min(100%,440px)}
+
+/* Brand slide — the page fills the screen so the mark sits in a deliberate
+   frame instead of floating above empty space. Nothing is added to the slide. */
+.case-brand .case-hero{min-height:100svh;display:flex;flex-direction:column;
+  padding-block:clamp(5.5rem,13vh,9rem) clamp(2.6rem,7vh,5rem)}
+.case-brand .brand-body{flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding-block:clamp(1.5rem,5vh,3.5rem)}
+.case-brand .case-logo{margin-block-start:clamp(1.4rem,4vh,2.6rem)}
+.case-brand .case-logo img{height:clamp(56px,8vw,112px)}
+
+/* The project slides carry no portrait in the footer, so the social block takes
+   the whole width instead of leaving half of it empty. */
+.case .foot-top{grid-template-columns:minmax(0,1fr)}
