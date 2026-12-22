@@ -1,8 +1,14 @@
 # Cabinet Grotesk — the brand's Latin face
 
-Held here, **not used by the site yet**. No page links these files and no
-`@font-face` points at them. The site still sets Latin type in Instrument Sans
-until he asks for the swap.
+In use on the site since 22 Dec 2026: `style.css` sets Latin type in
+Cabinet Grotesk at three weights, and Mohawla stays the only Arabic face.
+
+    Bold    700  primary   — titles, labels, figures
+    Medium  500  secondary — nav, sub-heads, project tags
+    Regular 400  supporting— body copy, captions, footer
+
+The `.woff2` files below are the ones the site loads; the OTFs are the source
+files as he sent them.
 
 ## What is here
 
@@ -25,7 +31,7 @@ commercial use. Designer: Shiva Nallaperumal.
 
 Credit ITF by name wherever the face is shown in production or design credits.
 
-## When he asks for it on the site
+## How the woff2 files were made
 
 1. Convert the weights actually used to `.woff2` and drop those next to the
    site's other fonts. `fonttools` with `brotli` does it:
