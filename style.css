@@ -315,10 +315,11 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
 .chapter-title a{color:inherit;transition:color .25s}
 .chapter-title a:hover,.chapter-title a:focus-visible{color:var(--orange)}
 
-/* Partner bar — the clients in one full-width strip of small logos that runs on
-   its own. Marks sit dimmed and colourless; the strip pauses under the pointer
-   or the keyboard, and the logo under it comes back to its own colours.
-   A real logo drops in as an <img> inside .partner-mark and inherits it. */
+/* Partner bar — the clients in one full-width strip of small logos: one row that
+   travels to its end, turns and comes back. Marks sit dimmed and colourless; the
+   strip pauses under the pointer or the keyboard, and the logo under it comes
+   back to its own colours. A real logo drops in as an <img> inside
+   .partner-mark and inherits it. */
 .partners{padding:clamp(2.4rem,7vh,4.5rem) 0 clamp(3rem,9vh,6rem);
   border-block-start:1px solid var(--line)}
 .partners-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.6rem;
@@ -328,12 +329,16 @@ a.social:hover{color:var(--orange);padding-inline-start:.55rem}
 .partner-bar{overflow:hidden;border-block:1px solid var(--line);
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%)}
-.partner-marquee{display:flex;width:max-content;animation:partner-run 54s linear infinite}
+.partner-marquee{display:flex;width:max-content;
+  animation:partner-run 32s ease-in-out infinite alternate}
 html[lang="ar"] .partner-marquee{animation-name:partner-run-rtl}
 .partner-bar:hover .partner-marquee,.partner-bar:focus-within .partner-marquee{animation-play-state:paused}
-@keyframes partner-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* One row, not two: it runs to its end, turns and comes back, easing into the
+   turn so the reversal has no snap. min()/max() keep it still if the row ever
+   fits the screen. */
+@keyframes partner-run{from{transform:translateX(0)}to{transform:translateX(min(0px,calc(-100% + 100vw)))}}
 /* the Arabic page runs the other way, so the strip reads right to left */
-@keyframes partner-run-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes partner-run-rtl{from{transform:translateX(0)}to{transform:translateX(max(0px,calc(100% - 100vw)))}}
 .partner-track{list-style:none;display:flex;align-items:stretch;margin:0;padding:0}
 .partner{position:relative;display:flex;align-items:center;justify-content:center;
   width:clamp(150px,15vw,215px);min-height:clamp(96px,9vw,124px);padding:0 clamp(1rem,1.6vw,1.6rem);
