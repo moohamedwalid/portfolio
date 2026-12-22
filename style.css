@@ -18,6 +18,12 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html{font-synthesis:none}
+
+/* Mohawla is an Arabic face and its space is only about .075em, so English set in it
+   reads as run-together words. Every English page takes the Latin face instead; the
+   Arabic pages keep Mohawla. */
+html[lang="en"] body{font-family:var(--lat)}
+html[lang="en"] .cap-ar,html[lang="en"] .pm-name,html[lang="en"] .brand-name{font-family:var(--lat)}
 body{margin:0;background:var(--ground);color:var(--paper);font-family:var(--ar);font-weight:400;
   font-size:clamp(1rem,1vw + .62rem,1.16rem);line-height:1.92;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
