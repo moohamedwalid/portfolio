@@ -20,6 +20,14 @@
   .bs-link span{font-family:var(--lat);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
   .bs-link a{color:var(--orange);text-decoration:none;font-size:.9rem;letter-spacing:.02em;direction:ltr}
   .bs-link a:hover{text-decoration:underline}
+  /* Closing row: the same box as the project row at the top of the chapter, but
+     this one is the next step for a client rather than a reference, so it is the
+     accented row and its action is a button instead of plain orange text. */
+  .bs-link--next{margin-block-start:clamp(1.6rem,4vh,2.6rem);margin-block-end:0;
+    border-color:rgba(234,110,36,.45);background:rgba(234,110,36,.06)}
+  .bs-link--next a{border:1px solid rgba(234,110,36,.55);border-radius:999px;
+    padding:.32rem .9rem;direction:rtl;unicode-bidi:isolate}
+  .bs-link--next a:hover{text-decoration:none;background:rgba(234,110,36,.16)}
   /* sheets are 1277 px natively, so the column never grows past that and they are never upscaled */
   .bs-sheets{display:flex;flex-direction:column;gap:clamp(.9rem,2.2vh,1.6rem);max-width:1277px;margin-inline:auto}
   .bs-sheets img{display:block;width:100%;height:auto;background:#111}
@@ -65,6 +73,10 @@
       <img src="img/08.jpg" alt="Bait Sedra brand book, page 07" width="1277" height="1045" loading="lazy" decoding="async">
       <img src="img/09.jpg" alt="Bait Sedra brand book, page 08" width="1277" height="670" loading="lazy" decoding="async">
       <img src="img/10.jpg" alt="Bait Sedra brand book, closing slide" width="1277" height="698" loading="lazy" decoding="async">
+    </div>
+    <div class="bs-link bs-link--next">
+      <div><b>الخطوة اللي بعدها</b><br><span>Brand map</span></div>
+      <a href="../../brand-map.html">شوف البراند ماب &larr;</a>
     </div>
   </section>
 </main>
