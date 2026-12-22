@@ -357,6 +357,8 @@ html[lang="ar"] .partner-marquee{animation-name:partner-run-rtl}
 .partner-mark--tall img{height:clamp(40px,4vw,52px)}
 .pm-ar{font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.2}
 .partner-mark--stack img{height:clamp(50px,5.2vw,66px)}
+/* Mocha is a stacked lockup with a wide wordmark; a taller cap keeps MOCHA readable at rest. */
+.partner-mark--mocha img{height:clamp(64px,7vw,100px)}
 /* The Bait Sedra mark is a dark brown, so at the shared rest dimming it would
    disappear on the dark bar; it gets lifted to the same grey as the others,
    and comes back to its own brown on hover like every other tile. */
