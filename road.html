@@ -34,7 +34,7 @@ img{display:block}
 a{color:inherit;text-decoration:none}
 
 /* the scroll track */
-#track{height:640vh;pointer-events:none}
+#track{height:900vh;pointer-events:none}
 
 /* fixed stage */
 #stage{position:fixed;inset:0;overflow:hidden;isolation:isolate}
@@ -96,6 +96,12 @@ a{color:inherit;text-decoration:none}
 #actno{left:var(--edge);top:calc(50% + min(19vh,120px) + 1.1rem);letter-spacing:.2em;
   color:rgba(254,245,238,.5);direction:ltr;font-variant-numeric:tabular-nums}
 
+#walllabel{top:calc(var(--edge) + 3.4rem);right:var(--edge);opacity:0;text-align:right}
+#walllabel .ar{display:block;font-family:var(--ar);font-size:clamp(1.02rem,2.1vw,1.45rem);
+  letter-spacing:0;text-transform:none;color:rgba(254,245,238,.92)}
+#walllabel .en{display:block;margin-top:.55em;font-size:.58rem;letter-spacing:.22em;
+  color:rgba(254,245,238,.42)}
+
 /* end block */
 #end{position:absolute;z-index:47;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:flex-end;padding-bottom:clamp(3rem,9vh,7rem);
@@ -144,6 +150,8 @@ a{color:inherit;text-decoration:none}
 
   <div id="copy" aria-live="polite"></div>
 
+  <div class="hud" id="walllabel"><span class="ar">العلامات اللي اشتغلنا معاها</span><span class="en">Brands we've worked with</span></div>
+
   <div id="rail"><div id="railfill"></div></div>
   <div class="hud" id="actno">01 / 06</div>
 
@@ -177,6 +185,7 @@ a{color:inherit;text-decoration:none}
   const hintEl = document.getElementById('hint');
   const bgB    = document.getElementById('bgB');
   const glowEl = document.getElementById('glow');
+  const wallEl = document.getElementById('walllabel');
 
   const CREAM = '254,245,238';
   const ORANGE = '234,110,36';
@@ -186,12 +195,12 @@ a{color:inherit;text-decoration:none}
   /* ------------------------------------------------------------------ */
 
   const ACTS = [
-    { t0: 0.105, t1: 0.245, ar: 'لكل عمل هدف يجب بلوغه.',            en: 'Every project has a destination.' },
-    { t0: 0.275, t1: 0.400, ar: 'أرسم الطريق قبل أن أرسم العلامة.',   en: 'I map the route before shaping the brand.' },
-    { t0: 0.425, t1: 0.545, ar: 'على امتداد الطريق تتشكل الهوية.',    en: 'The identity takes shape along the way.' },
-    { t0: 0.570, t1: 0.690, ar: 'ما أرسمه لا يبقى على الشاشة.',        en: 'What I design goes beyond the screen.' },
-    { t0: 0.715, t1: 0.830, ar: 'للتصميم مكان يتجاوز حدود الملف.',    en: 'Design has a place beyond the file.' },
-    { t0: 0.850, t1: 0.930, ar: 'النتيجة هي ما يبقى.',                en: 'The result is what remains.' }
+    { t0: 0.100, t1: 0.152, ar: 'لكل عمل هدف يجب بلوغه.',            en: 'Every project has a destination.' },
+    { t0: 0.156, t1: 0.208, ar: 'أرسم الطريق قبل أن أرسم العلامة.',   en: 'I map the route before shaping the brand.' },
+    { t0: 0.222, t1: 0.352, ar: 'على امتداد الطريق تتشكل الهوية.',    en: 'The identity takes shape along the way.' },
+    { t0: 0.360, t1: 0.580, ar: 'ما أرسمه لا يبقى على الشاشة.',        en: 'What I design goes beyond the screen.' },
+    { t0: 0.590, t1: 0.808, ar: 'للتصميم مكان يتجاوز حدود الملف.',    en: 'Design has a place beyond the file.' },
+    { t0: 0.885, t1: 0.960, ar: 'النتيجة هي ما يبقى.',                en: 'The result is what remains.' }
   ];
 
   ACTS.forEach((a, i) => {
@@ -210,19 +219,62 @@ a{color:inherit;text-decoration:none}
   /* the work that passes the camera                                     */
   /* ------------------------------------------------------------------ */
 
-  const WORK = [
-    { src: 'img/fogg-booth.jpg',        ar: 'فوج — ٨+ استاندات وجناحين في ٤ شهور', ratio: 1100 / 733 },
-    { src: 'img/bait-el-mohagaba.jpg',  ar: 'بيت المحجبة — ٣٨٥ تصميم في شهر',      ratio: 1024 / 1280 },
-    { src: 'img/orange-ahly.jpg',       ar: 'أورنج × الأهلي — كامبين',            ratio: 1100 / 825 },
-    { src: 'img/party-tonight.jpg',     ar: 'بارتي تونايت — هوية',                ratio: 1100 / 995 },
-    { src: 'img/fogg-stand-1.jpg',      ar: 'فوج — استاندات عرض',                 ratio: 547 / 363 }
+  /* the nine chapters, in the order of his own site */
+  const CHAPTERS = [
+    { n:'01', ar:'فوج',            lat:'FOGG',              img:'img/fogg-booth.jpg',       ratio:1100/733  },
+    { n:'02', ar:'فيني',           lat:'VINI',              img:'img/vini.jpg',             ratio:1100/733  },
+    { n:'03', ar:'بيت المحجبة',    lat:'BAIT AL MUHAJABA',  img:'img/bait-el-mohagaba.jpg', ratio:1024/1280 },
+    { n:'04', ar:'بارتي تونايت',   lat:'PARTY TONIGHT',     img:'img/party-tonight.jpg',    ratio:1100/995  },
+    { n:'05', ar:'أورنج × الأهلي', lat:'ORANGE × AL AHLY',  img:'img/orange-ahly.jpg',      ratio:1100/825  },
+    { n:'06', ar:'العلا فلاتر',    lat:'EL OLA FILTERS',    img:null,                       ratio:1         },
+    { n:'07', ar:'أورال-زد',       lat:'ORAL-Z',            img:null,                       ratio:1         },
+    { n:'08', ar:'شهد',            lat:'SHAHD',             img:'img/shahd.jpg',            ratio:480/1600  },
+    { n:'09', ar:'نيرا',           lat:'NIRA',              img:null,                       ratio:1         }
   ];
 
-  const images = [];
-  WORK.forEach((w, i) => {
+  /* the client wall, in the order of his own site */
+  const PARTNERS = [
+    { img:'img/partners/vini.png' },
+    { img:'img/partners/fogg.png' },
+    { img:'img/partners/ossum.png' },
+    { img:'img/partners/realman.png' },
+    { img:'img/partners/bait-sedra.png' },
+    { ar:'بيت المحجبة',    lat:'Bait Al Muhajaba' },
+    { ar:'بارتي تونايت',   lat:'Party Tonight' },
+    { ar:'أورنج × الأهلي', lat:'Orange × Al Ahly' },
+    { ar:'العلا فلاتر',    lat:'El Ola Filters' },
+    { ar:'أورال-زد',       lat:'Oral-Z' },
+    { ar:'شهد',            lat:'Shahd' },
+    { ar:'نيرا',           lat:'Nira' },
+    { img:'img/partners/mico-world.png' },
+    { ar:'صحتك فلاحي',     lat:'' },
+    { img:'img/partners/rushbrush.png' },
+    { img:'img/partners/mocha.png' }
+  ];
+
+  function lumOf(img) {
+    const c = document.createElement('canvas');
+    c.width = 24; c.height = 24;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0, 24, 24);
+    let d;
+    try { d = x.getImageData(0, 0, 24, 24).data; } catch (e) { return 128; }
+    let sum = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 40) continue;
+      sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      n++;
+    }
+    return n ? sum / n : 128;
+  }
+
+  CHAPTERS.forEach(c => { if (c.img) { const im = new Image(); im.src = c.img; c.el = im; } });
+  PARTNERS.forEach(w => {
+    if (!w.img) return;
     const im = new Image();
-    im.src = w.src;
-    images[i] = im;
+    im.onload = () => { w.lum = lumOf(im); };
+    im.src = w.img;
+    w.el = im;
   });
 
   /* ------------------------------------------------------------------ */
@@ -290,6 +342,88 @@ a{color:inherit;text-decoration:none}
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   function norm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+
+  /* ------------------------------------------------------------------ */
+  /* the order of his own site: the client wall, then the nine chapters   */
+  /* ------------------------------------------------------------------ */
+
+  const T = { sting: 0.100, wall0: 0.222, wall1: 0.356, ch0: 0.352, ch1: 0.818, end: 0.865 };
+
+  function travel(p) { return clamp((p - 0.10) / (T.end - 0.10), 0, 1); }
+  function headAt(p) { return TOTAL * (0.02 + 0.98 * smooth(0.04, 0.96, travel(p))); }
+
+  function basis(pos, look, roll) {
+    const fwd = norm(sub(look, pos));
+    const upv = [Math.sin(roll), Math.cos(roll), 0];
+    const right = norm(cross(fwd, upv));
+    return { fwd: fwd, right: right, up: cross(right, fwd) };
+  }
+
+  function poseAt(p) {
+    const pv = clamp((p - 0.09) / 0.91, 0, 1);
+    const headS = headAt(p);
+    const hp0 = at(headS);
+    const endK = smooth(0.865, 0.955, p);
+    const backD = lerp(30, 21, endK);
+    const sway = Math.sin(pv * 4.6) * 1.6;
+    const x = hp0[0] * lerp(0.55, 0.9, endK);
+    return {
+      headS: headS, hp0: hp0, pv: pv,
+      pos: [x + sway, hp0[1] + lerp(9.6, 7, endK), hp0[2] + backD],
+      look: [x, hp0[1] + lerp(-1.0, -0.4, endK), hp0[2] - lerp(13, 20, endK)],
+      roll: Math.sin(pv * 4.4) * 0.03
+    };
+  }
+
+  /* where a prop must sit in space to be framed at a chosen point and size   */
+  function place(P, z, sx, sy, wpx, hpx) {
+    const b = basis(P.pos, P.look, P.roll);
+    const dx = (sx - W * 0.5) * z / FOCAL;
+    const dy = -(sy - H * 0.5) * z / FOCAL;
+    const w = wpx * z / FOCAL, h = hpx * z / FOCAL;
+    return {
+      world: [
+        P.pos[0] + b.fwd[0] * z + b.right[0] * dx + b.up[0] * dy,
+        P.pos[1] + b.fwd[1] * z + b.right[1] * dx + b.up[1] * dy,
+        P.pos[2] + b.fwd[2] * z + b.right[2] * dx + b.up[2] * dy
+      ],
+      ww: w, hh: h
+    };
+  }
+
+  const WALL_ROWS = 8;
+  let WALL_TILES = [];
+
+  function layoutProps() {
+    /* the nine chapters, one clean card at a time */
+    CHAPTERS.forEach((c, i) => {
+      const pc = T.ch0 + (i + 0.5) * (T.ch1 - T.ch0) / CHAPTERS.length;
+      c.pc = pc;
+      const P = poseAt(pc);
+      const z = 24;
+      const boxW = 0.82 * W, boxH = 0.55 * H;
+      const ratio = c.img ? c.ratio : 1.45;
+      let pw = boxW, ph = pw / ratio;
+      if (ph > boxH) { ph = boxH; pw = ph * ratio; }
+      const sx = W * 0.5 + (i % 2 === 0 ? -0.012 : 0.012) * W;
+      const g = place(P, z, sx, H * 0.42, pw, ph);
+      c.world = g.world; c.ww = g.ww; c.hh = g.hh;
+    });
+
+    /* the client wall, standing across the road, in his site order */
+    WALL_TILES = [];
+    const Pw = poseAt(0.262);
+    const z = 20;
+    const tw = 0.43 * W, th = 0.082 * H, pitch = 0.0925 * H;
+    const colX = tw * 0.5 + 0.016 * W;
+    for (let i = 0; i < PARTNERS.length; i++) {
+      const row = Math.floor(i / 2), odd = i % 2 === 1;
+      const sx = W * 0.5 + (odd ? -colX : colX);
+      const sy = H * 0.40 - ((WALL_ROWS - 1) / 2 - row) * pitch;
+      const g = place(Pw, z, sx, sy, tw, th);
+      WALL_TILES.push({ w: PARTNERS[i], world: g.world, ww: g.ww, hh: g.hh });
+    }
+  }
 
   /* ------------------------------------------------------------------ */
   /* camera + projection                                                 */
@@ -363,6 +497,7 @@ a{color:inherit;text-decoration:none}
     const h = (511 / 1080) * videoH;
     markRect = { cx: W * 0.5, cy: videoTop + (406 / 1080) * videoH, h };
     buildDust();
+    layoutProps();
   }
 
   /* ------------------------------------------------------------------ */
@@ -413,42 +548,26 @@ a{color:inherit;text-decoration:none}
       glowEl.style.opacity = (smooth(0.1, 0.3, p) * (1 - smooth(0.9, 0.97, p))).toFixed(3);
 
       // where the road head is
-      const headS = TOTAL * (0.02 + 0.98 * smooth(0.10, 0.90, pv));
-      const head = at(headS);
-
-      // camera rides behind the head
-      const hp0 = at(headS);
-      const sway = Math.sin(pv * 4.6) * 1.6;
-      const endK = smooth(0.80, 0.95, pv);
-      const backD = lerp(34, 22, endK);
-      const pos = [
-        hp0[0] * lerp(0.45, 0.9, endK) + sway,
-        hp0[1] + lerp(11, 7, endK),
-        hp0[2] + backD
-      ];
-      const look = [
-        hp0[0] * lerp(0.45, 0.9, endK),
-        hp0[1] + lerp(-1.2, -0.4, endK),
-        hp0[2] - lerp(14, 20, endK)
-      ];
-      setCamera(pos, look, Math.sin(pv * 4.4) * 0.03);
+      const P = poseAt(p);
+      const headS = P.headS;
+      setCamera(P.pos, P.look, P.roll);
 
       // join the road to the mark: ease the screen offset away
-      const join = 1 - smooth(0.10, 0.26, pv);
+      const join = 1 - smooth(0.11, 0.21, p);
       OFFX = 0;
       OFFY = join * (H * 0.055);
 
-      window.__dbg = { p: p, pv: pv, headS: headS, TOTAL: TOTAL, hp: hp0, pos: pos, look: look, FOCAL: FOCAL, W: W, H: H };
       drawDust(pv);
       drawRoad(headS, pv);
-      drawPanels(pv);
+      drawWall(p);
+      drawChapters(p);
       drawTarget(headS, pv);
     } else {
       glowEl.style.opacity = '0';
     }
 
     /* --- the road recedes as the mark resolves ------------------------ */
-    canvas.style.opacity = (1 - 0.92 * smooth(0.90, 0.975, p)).toFixed(3);
+    canvas.style.opacity = (1 - 0.92 * smooth(0.885, 0.960, p)).toFixed(3);
 
     /* --- type -------------------------------------------------------- */
     let active = -1;
@@ -472,14 +591,22 @@ a{color:inherit;text-decoration:none}
     }
 
     /* --- end --------------------------------------------------------- */
-    const eo = smooth(0.925, 0.975, p);
+    const eo = smooth(0.915, 0.965, p);
     endEl.style.opacity = eo.toFixed(3);
     endEl.style.pointerEvents = eo > 0.6 ? 'auto' : 'none';
     if (eo > 0.6) endEl.querySelector('.cta').style.pointerEvents = 'auto';
 
     /* --- chrome ------------------------------------------------------ */
     railEl.style.height = (p * 100).toFixed(2) + '%';
-    actEl.textContent = String(Math.max(1, active + 1)).padStart(2, '0') + ' / 06';
+    let cn = -1;
+    for (let i = 0; i < CHAPTERS.length; i++) {
+      const pc = T.ch0 + (i + 0.5) * (T.ch1 - T.ch0) / CHAPTERS.length;
+      if (p >= pc - 0.026 && p <= pc + 0.026) cn = i;
+    }
+    actEl.textContent = cn >= 0 ? String(cn + 1).padStart(2, '0') + ' / 09' : '';
+
+    wallEl.style.opacity = (smooth(T.wall0 - 0.005, T.wall0 + 0.025, p) *
+                            (1 - smooth(T.wall1 - 0.025, T.wall1 - 0.002, p))).toFixed(3);
     hintEl.style.opacity = p > 0.02 ? '0' : '1';
   }
 
@@ -487,25 +614,25 @@ a{color:inherit;text-decoration:none}
     const base = { cx: markRect.cx, cy: markRect.cy, h: markRect.h, s: 1, o: 1 };
 
     // 1. sitting exactly where the sting left it
-    if (p < 0.135) return base;
+    if (p < 0.115) return base;
 
     // 2. leaving as the road is drawn
-    if (p < 0.24) {
-      const k = smooth(0.135, 0.24, p);
+    if (p < 0.205) {
+      const k = smooth(0.115, 0.205, p);
       return {
         cx: lerp(markRect.cx, W * 0.5, k),
         cy: lerp(markRect.cy, H * 0.30, k),
         h: markRect.h,
         s: lerp(1, 0.42, k),
-        o: 1 - smooth(0.17, 0.24, p)
+        o: 1 - smooth(0.15, 0.205, p)
       };
     }
 
     // 3. gone for the journey
-    if (p < 0.855) return { cx: W * 0.5, cy: H * 0.5, h: markRect.h, s: 0.4, o: 0 };
+    if (p < 0.860) return { cx: W * 0.5, cy: H * 0.5, h: markRect.h, s: 0.4, o: 0 };
 
     // 4. back at the end
-    const k = smooth(0.855, 0.93, p);
+    const k = smooth(0.860, 0.935, p);
     return {
       cx: W * 0.5,
       cy: lerp(H * 0.56, H * 0.42, k),
@@ -650,42 +777,135 @@ a{color:inherit;text-decoration:none}
   /* the work panels, billboarded in depth                               */
   /* ------------------------------------------------------------------ */
 
-  function drawPanels(pv) {
-    if (/nopanels/.test(location.search)) return;
-    if (pv < 0.34 || pv > 0.92) return;
-    const spots = [0.46, 0.575, 0.675, 0.775, 0.855];
-    for (let i = 0; i < WORK.length; i++) {
-      const im = images[i];
-      if (!im || !im.complete || !im.naturalWidth) continue;
-      const base = at(TOTAL * spots[i]);
-      const sideSign = i % 2 === 0 ? 1 : -1;
-      const off = 5.0 + (i % 3) * 0.7;
-      const pos = [base[0] + sideSign * off, base[1] + 1.5 + (i % 2) * 1.0, base[2] - 2];
-      const pr = project(pos);
-      if (!pr) continue;
-      const z = pr.z;
-      if (z < 12 || z > 74) continue;
-      const w = WORK[i].ratio >= 1 ? 9.2 : 6.2;
-      const h = w / WORK[i].ratio;
-      const pw = (w * FOCAL) / z;
-      const ph = (h * FOCAL) / z;
-      if (pw < 8 || pw > W * 0.58) continue;
-      const a = smooth(12, 20, z) * (1 - smooth(56, 74, z));
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* the client wall: his logos standing across the road, in site order   */
+  /* ------------------------------------------------------------------ */
+
+  function drawWall(p) {
+    if (/nowall/.test(location.search)) return;
+    const on = smooth(T.wall0 - 0.015, T.wall0 + 0.02, p) * (1 - smooth(T.wall1 - 0.02, T.wall1, p));
+    if (on <= 0.002) return;
+
+    for (let i = 0; i < WALL_TILES.length; i++) {
+      const t = WALL_TILES[i], w = t.w;
+      const pr = project(t.world);
+      if (!pr || pr.z < 1.8) continue;
+      const pw = (t.ww * FOCAL) / pr.z, ph = (t.hh * FOCAL) / pr.z;
+      if (pw < 5) continue;
+      const near = 1 - smooth(4.5, 9.5, pr.z);
+      const a = on * (0.96 - 0.74 * near) * (1 - smooth(30, 44, pr.z));
       if (a <= 0.01) continue;
 
+      const light = w.lum !== undefined && w.lum > 168;
+      const x = pr.x - pw / 2, y = pr.y - ph / 2;
       ctx.save();
-      ctx.globalAlpha = a * 0.96;
-      ctx.drawImage(im, pr.x - pw / 2, pr.y - ph / 2, pw, ph);
-      ctx.strokeStyle = 'rgba(' + CREAM + ',.34)';
+      ctx.globalAlpha = a;
+      roundRect(x, y, pw, ph, Math.max(2, pw * 0.05));
+      ctx.fillStyle = light ? 'rgba(22,23,21,0.96)' : 'rgba(254,245,238,0.95)';
+      ctx.fill();
+      ctx.strokeStyle = light ? 'rgba(254,245,238,.22)' : 'rgba(27,29,26,.10)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(pr.x - pw / 2, pr.y - ph / 2, pw, ph);
+      ctx.stroke();
 
-      const fs = clamp(pw * 0.042, 9, 17);
-      ctx.font = '400 ' + fs.toFixed(1) + 'px Mohawla, sans-serif';
-      ctx.textAlign = 'right';
+      if (w.el && w.el.complete && w.el.naturalWidth) {
+        const pad = pw * 0.075;
+        const iw = pw - pad * 2, ih = ph - pad * 2;
+        const r = Math.min(iw / w.el.naturalWidth, ih / w.el.naturalHeight);
+        const dw = w.el.naturalWidth * r, dh = w.el.naturalHeight * r;
+        ctx.drawImage(w.el, pr.x - dw / 2, pr.y - dh / 2, dw, dh);
+      } else {
+        const fs = Math.min(ph * 0.31, pw * 0.17);
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillStyle = light ? 'rgba(254,245,238,.94)' : 'rgba(27,29,26,.92)';
+        ctx.font = '400 ' + fs.toFixed(1) + 'px Mohawla, sans-serif';
+        ctx.fillText(w.ar, pr.x, pr.y + (w.lat ? fs * 0.02 : fs * 0.34));
+        if (w.lat) {
+          ctx.font = '500 ' + (fs * 0.40).toFixed(1) + 'px "Cabinet Grotesk", sans-serif';
+          ctx.fillStyle = light ? 'rgba(254,245,238,.55)' : 'rgba(27,29,26,.60)';
+          ctx.fillText(w.lat, pr.x, pr.y + fs * 0.82);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* the nine chapters, in the order of his site                          */
+  /* ------------------------------------------------------------------ */
+
+  function drawChapters(p) {
+    if (/nochap/.test(location.search)) return;
+    const n = CHAPTERS.length;
+    const win = (T.ch1 - T.ch0) / n;
+
+    for (let i = 0; i < n; i++) {
+      const c = CHAPTERS[i];
+      const local = (p - c.pc) / (win * 0.52);
+      if (local < -1 || local > 1) continue;
+      const a = Math.min(smooth(-1, -0.52, local), 1 - smooth(0.52, 1, local));
+      if (a <= 0.008) continue;
+
+      const k = smooth(-1, 1, local);
+      const sc = 0.945 + 0.085 * k;
+      const side = (i % 2 === 0 ? -1 : 1) * 0.012;
+      const cx = W * 0.5 + (side + 0.010 * Math.sin(local * 1.5)) * W;
+      const cy = H * 0.415 + 0.010 * H * Math.sin(local * 1.3);
+
+      const ratio = c.img ? c.ratio : 1.45;
+      let pw = 0.80 * W * sc, ph = pw / ratio;
+      if (ph > 0.55 * H) { ph = 0.55 * H * sc; pw = ph * ratio; }
+
+      const x = cx - pw / 2, y = cy - ph / 2;
+      ctx.save();
+      ctx.globalAlpha = a;
+
+      if (c.el && c.el.complete && c.el.naturalWidth) {
+        ctx.drawImage(c.el, x, y, pw, ph);
+        ctx.strokeStyle = 'rgba(254,245,238,.30)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + .5, y + .5, pw - 1, ph - 1);
+      } else {
+        roundRect(x, y, pw, ph, pw * 0.02);
+        ctx.fillStyle = 'rgba(254,245,238,.055)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(254,245,238,.28)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        const fs = Math.min(ph * 0.17, pw * 0.12);
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillStyle = 'rgba(254,245,238,.94)';
+        ctx.font = '400 ' + fs.toFixed(1) + 'px Mohawla, sans-serif';
+        ctx.fillText(c.ar, cx, cy - fs * 0.05);
+        ctx.font = '500 ' + (fs * 0.30).toFixed(1) + 'px "Cabinet Grotesk", sans-serif';
+        ctx.fillStyle = 'rgba(254,245,238,.50)';
+        ctx.fillText(c.lat, cx, cy + fs * 0.80);
+      }
+
+      const fs2 = clamp(pw * 0.042, 11, 34);
+      ctx.textAlign = 'center';
       ctx.direction = 'rtl';
-      ctx.fillStyle = 'rgba(' + CREAM + ',' + (0.72 * a).toFixed(3) + ')';
-      ctx.fillText(WORK[i].ar, pr.x + pw / 2, pr.y + ph / 2 + fs * 2.0);
+      ctx.font = '400 ' + fs2.toFixed(1) + 'px Mohawla, sans-serif';
+      ctx.fillStyle = 'rgba(254,245,238,' + (0.88 * a).toFixed(3) + ')';
+      ctx.fillText(c.ar, cx, y + ph + fs2 * 1.85);
+
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.font = '500 ' + (fs2 * 0.72).toFixed(1) + 'px "Cabinet Grotesk", sans-serif';
+      ctx.fillStyle = 'rgba(234,110,36,' + (0.98 * a).toFixed(3) + ')';
+      ctx.fillText(c.n + ' / 09', x, y - fs2 * 0.55);
+
       ctx.restore();
     }
   }
